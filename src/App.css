@@ -1,0 +1,215 @@
+/* ===== Layout general ===== */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  /* Quitamos el centrado global para que los forms se vean bien */
+  text-align: left;
+}
+
+/* ===== Estilos del logo de la plantilla de Vite ===== */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+
+/* ===== Campos del formulario de pago ===== */
+
+/* ======= FORMULARIO DE PAGO COMO VENTANA ======= */
+
+.payment-page {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f6fa; /* fondo suave */
+  padding: 2rem;
+}
+
+/* Tarjeta del formulario */
+.payment-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* Títulos */
+.payment-card h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Formulario */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Campos */
+.pay-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pay-field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pay-field input {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cfd4d9;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  background: #fdfdfd;
+}
+
+.pay-field input:focus {
+  border-color: #4c6fff;
+  box-shadow: 0 0 0 3px rgba(76, 111, 255, 0.2);
+  background: #ffffff;
+}
+
+.pay-row {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Botones */
+.pay-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pay-actions button {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+/* Botón cancelar */
+.pay-actions button[type="button"] {
+  background: #d5d8e0;
+  color: #333;
+}
+
+.pay-actions button[type="button"]:hover {
+  background: #bbbfc8;
+}
+
+/* Botón pagar */
+.pay-actions button[type="submit"] {
+  background: #4c6fff;
+  color: #ffffff;
+}
+
+.pay-actions button[type="submit"]:hover:enabled {
+  background: #2f4bff;
+}
+
+.pay-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Errores */
+.payment-error {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-top: -0.4rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Evita estilos raros de label dentro del modal si hay algo global */
+.modal label {
+  display: block;
+}
+
+/* ===== Botones del modal ===== */
+
+.pay-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pay-actions button {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.pay-actions button:first-child {
+  background: #ddd;
+}
+
+.pay-actions button:last-child {
+  background: #2e7d32;
+  color: #fff;
+}
